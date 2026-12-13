@@ -1,0 +1,8 @@
+body { width: 320px; margin: 12px; font: 13px system-ui, sans-serif; }
+.row { display: flex; gap: 8px; margin: 8px 0; }
+.row button, #add-current, textarea { flex: 1; width: 100%; box-sizing: border-box; }
+textarea { margin-top: 8px; resize: vertical; }
+ol { padding-left: 20px; max-height: 220px; overflow-y: auto; }
+li span { display: inline-block; width: 190px; vertical-align: middle; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+li button { margin-left: 4px; }
+li.current { font-weight: 600; }
