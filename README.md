@@ -2,6 +2,9 @@
 
 A Chrome extension that plays a queue of Sling TV on-demand videos in one tab, in order, then starts over. A queue of one loops that video.
 
+## Before you start
+You need your own paid Sling TV account, already logged in at [watch.sling.com](https://watch.sling.com) in Chrome, with access to the videos you queue. The extension does not log in for you or get around Sling's access limits.
+
 ## Install
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and pick the `extension/` folder.
