@@ -14,17 +14,19 @@ const send = (msg) => chrome.runtime.sendMessage(msg);
 async function edit(change) {
   const { queue, titles } = await load();
   const state = await send({ type: 'get-state' });
-  const currentUrl = queue[state.index];
-  const next = change(queue, titles);
-  await chrome.storage.local.set({ queue: next, titles });
-  await send({ type: 'queue-changed', currentUrl });
+  // Wrap each entry so the playing one can be told apart from its duplicates.
+  const items = queue.map((url) => ({ url }));
+  const current = items[state.index];
+  const next = change(items, titles);
+  await chrome.storage.local.set({ queue: next.map((item) => item.url), titles });
+  await send({ type: 'queue-changed', index: next.indexOf(current) });
   await render();
 }
 
 const add = (urls, title) => edit((queue, titles) => {
   for (const url of urls) {
     if (title) titles[idOf(url)] = title;
-    if (!queue.includes(url)) queue.push(url);
+    queue.push({ url });
   }
   return queue;
 });
@@ -55,7 +57,7 @@ async function render() {
     li.append(label,
       button('↑', 'Move up', () => move(i, i - 1)),
       button('↓', 'Move down', () => move(i, i + 1)),
-      button('✕', 'Remove', () => edit((q) => q.filter((u) => u !== url))));
+      button('✕', 'Remove', () => edit((q) => q.filter((_, j) => j !== i))));
     return li;
   }));
 
@@ -66,7 +68,7 @@ async function render() {
   $('play').disabled = !queue.length;
 
   const tabUrl = normalize((await activeTab())?.url ?? '');
-  $('add-current').disabled = !tabUrl || queue.includes(tabUrl);
+  $('add-current').disabled = !tabUrl;
 }
 
 $('add-current').addEventListener('click', async () => {

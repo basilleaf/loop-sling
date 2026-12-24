@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "loop-sling",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Play a queue of Sling TV on-demand videos in one tab, on a loop.",
   "permissions": ["storage", "tabs"],
   "host_permissions": ["https://watch.sling.com/*"],

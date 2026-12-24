@@ -57,12 +57,11 @@ const handlers = {
   stop,
 
   // Keep the index pointing at the item that is playing after the queue is edited.
-  async 'queue-changed'({ currentUrl }) {
+  async 'queue-changed'({ index: found }) {
     const state = await getState();
     const queue = await getQueue();
     if (!state.playing) return;
     if (!queue.length) return stop();
-    const found = queue.indexOf(currentUrl);
     // If the playing item was removed, step back so the next advance lands on its successor.
     const index = found >= 0 ? found : (state.index - 1 + queue.length) % queue.length;
     await setState({ ...state, index });
